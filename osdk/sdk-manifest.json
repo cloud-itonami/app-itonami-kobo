@@ -1,0 +1,87 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-kobo-v1",
+  "ontologyApiName": "cloudItonamiKobo",
+  "ontologySha256": "7c1e6a824830302c9326e1e0d2c08cb10433a5cac149f952af7d4cd49636745a",
+  "ontologyMetadataSha256": "ee4c8c14b420c4b3040d96e77a80b2fe5120040832c032f5b979c8248c6c90c0",
+  "sdkTreeSha256": "c029d8f098aa68324134d89d3638913f7a2952ec56f762bda5e1c3ebf1c05ec2",
+  "sdkSha256": "3bf7b7913fbf4d0fea50690857e11ed1f3369f0e90ba4c9d4fc0a069365c9d0b",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0e20bdd9d91ae101dba07becf120f250d038976890984a7b5d90d6a5b78a4046"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "146dd62ae36727d872f0fd5d283ac34fccf8c6121e01866428de606ce5162d59"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "22426ac8532fd053ac968d51e1981b6ba74794a468fd4ab09499c74a5c7d71b2"
+    },
+    {
+      "path": "sdk/ontology/actions/budKoboAgent.ts",
+      "sha256": "652836eea97a94cc8297563248f9513bf180626756a2b631f331e21cdf722e21"
+    },
+    {
+      "path": "sdk/ontology/actions/recordFermentation.ts",
+      "sha256": "11e5a040423ac4ea33f7e30b7ce664544281be45cb2c963e063fe1d72523374a"
+    },
+    {
+      "path": "sdk/ontology/actions/spawnKoboAgent.ts",
+      "sha256": "30d2e23b23c33e2167d62e54934f9de410e67dd27f95f25c997c458a8033ef47"
+    },
+    {
+      "path": "sdk/ontology/actions/sporulateKoboAgent.ts",
+      "sha256": "c504a89f2d94c691577ad2fd0ebf4ad27e5dd0796d21139f259930a36d77a813"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyKoboCharterGate.ts",
+      "sha256": "28e0332788d8744a6cd14ddafc5c257c00d3d395fe9fcf947f85365ebefc602e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "8b153b6f4fba3f3a426ecf297625800dbfa7fdbf81bc1a09de4f94720eb077b2"
+    },
+    {
+      "path": "sdk/ontology/interfaces/KoboGovernedArtifact.ts",
+      "sha256": "89160ec336e8dca8d462bceb962dc28096cead2eb8735d628447bd5106f51796"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9e11f3ebda90e06c82c90796285e5cdb7d2dc169c04ef5236253d04fe82733c2"
+    },
+    {
+      "path": "sdk/ontology/objects/BuddingEvent.ts",
+      "sha256": "dd52e82d5a017478abd96909bccf446641504014e5e48bf65f948f69bcb7bb0a"
+    },
+    {
+      "path": "sdk/ontology/objects/FermentationBatch.ts",
+      "sha256": "082e9324e600de873afc8e8f7d0dfb9bc0d3f56263fbef96591ee3021a909eff"
+    },
+    {
+      "path": "sdk/ontology/objects/KoboAgent.ts",
+      "sha256": "4398044a1e0aa18ea2fdd09881178cb0943a12b695fd20801f867f5b878672d9"
+    },
+    {
+      "path": "sdk/ontology/objects/KoboCharterGate.ts",
+      "sha256": "3d46ab5407fb8942fd70cffd320f549ca20a0acc9c6727e977cddb7b043efe0e"
+    },
+    {
+      "path": "sdk/ontology/objects/KoboGateReceipt.ts",
+      "sha256": "4ef619b65497582a8bc2d4ef84c33c5601aff4e20a0952b451f5b390435fa267"
+    },
+    {
+      "path": "sdk/ontology/objects/SporulationRecord.ts",
+      "sha256": "7c171020a658582c81b229d867b8e96283f9b981cda731b94c6e3093c28dfe50"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
