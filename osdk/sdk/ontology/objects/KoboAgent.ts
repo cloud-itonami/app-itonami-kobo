@@ -4,6 +4,9 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BuddingEvent } from './BuddingEvent.js';
 import type { FermentationBatch } from './FermentationBatch.js';
 import type { SporulationRecord } from './SporulationRecord.js';
+import type { KoboGateReceipt } from './KoboGateReceipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,45 +22,32 @@ import type {
 
 export namespace KoboAgent {
   export type PropertyKeys =
-    | 'agentId'
-    | 'agentRkey'
     | 'agentState'
-    | 'agentUri'
-    | 'budScars'
-    | 'childrenCount'
+    | 'budCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'fermentedTotal'
     | 'generation'
     | 'governanceStatus'
-    | 'localOnlyStorageKey'
-    | 'name'
-    | 'parentId'
-    | 'producedTotal'
+    | 'isViable'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'spawnedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly birthBuddingEvents: BuddingEvent.ObjectSet;
     readonly buddingEvents: BuddingEvent.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly fermentationBatches: FermentationBatch.ObjectSet;
+    readonly receipt: $SingleLinkAccessor<KoboGateReceipt>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly sporulationRecords: SporulationRecord.ObjectSet;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'AgentId'
-     */
-    readonly agentId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'AgentRkey'
-     */
-    readonly agentRkey: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,21 +57,15 @@ export namespace KoboAgent {
     /**
      *   property status: active
      *
-     *   display name: 'AgentUri'
+     *   display name: 'BudCount'
      */
-    readonly agentUri: $PropType['string'] | undefined;
+    readonly budCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BudScars'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly budScars: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ChildrenCount'
-     */
-    readonly childrenCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,15 +81,15 @@ export namespace KoboAgent {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FermentedTotal'
+     *   display name: 'ExecutionMode'
      */
-    readonly fermentedTotal: $PropType['double'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,27 +105,27 @@ export namespace KoboAgent {
     /**
      *   property status: active
      *
-     *   display name: 'LocalOnlyStorageKey'
+     *   display name: 'IsViable'
      */
-    readonly localOnlyStorageKey: $PropType['string'] | undefined;
+    readonly isViable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Name'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly name: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParentId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly parentId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProducedTotal'
+     *   display name: 'SpawnedAt'
      */
-    readonly producedTotal: $PropType['double'] | undefined;
+    readonly spawnedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -175,16 +159,16 @@ export interface KoboAgent extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KoboAgent';
-  primaryKeyApiName: 'agentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KoboAgent.ObjectSet;
     props: KoboAgent.Props;
     linksType: KoboAgent.Links;
     strictProps: KoboAgent.StrictProps;
-    requiredProps: 'agentId';
+    requiredProps: 'entityId';
     apiName: 'KoboAgent';
-    description: 'Individual yeast-lifecycle agent (cloud.itonami.apps.kobo.agent) supporting spawn, replicative budding up to BUD_SCAR_LIMIT (20), sporulation dormancy, and substrate fermentation (0.51 yield).';
+    description: 'A yeast agent that undergoes lifecycle transitions including spawn, bud, sporulation, and fermentation.';
     displayName: 'Kobo Agent';
     icon: {
       type: 'blueprint';
@@ -193,33 +177,23 @@ export interface KoboAgent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KoboGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KoboGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      birthBuddingEvents: $ObjectMetadata.Link<BuddingEvent, true>;
       buddingEvents: $ObjectMetadata.Link<BuddingEvent, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       fermentationBatches: $ObjectMetadata.Link<FermentationBatch, true>;
+      receipt: $ObjectMetadata.Link<KoboGateReceipt, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       sporulationRecords: $ObjectMetadata.Link<SporulationRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'agentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'AgentId'
-       */
-      agentId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AgentRkey'
-       */
-      agentRkey: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,21 +203,15 @@ export interface KoboAgent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AgentUri'
+       *   display name: 'BudCount'
        */
-      agentUri: $PropertyDef<'string', 'nullable', 'single'>;
+      budCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BudScars'
+       *   display name: 'CanonicalTargetId'
        */
-      budScars: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ChildrenCount'
-       */
-      childrenCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,15 +227,15 @@ export interface KoboAgent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FermentedTotal'
+       *   display name: 'ExecutionMode'
        */
-      fermentedTotal: $PropertyDef<'double', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -283,27 +251,27 @@ export interface KoboAgent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LocalOnlyStorageKey'
+       *   display name: 'IsViable'
        */
-      localOnlyStorageKey: $PropertyDef<'string', 'nullable', 'single'>;
+      isViable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Name'
+       *   display name: 'OntologyVerificationState'
        */
-      name: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParentId'
+       *   display name: 'RepositoryAnchorId'
        */
-      parentId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProducedTotal'
+       *   display name: 'SpawnedAt'
        */
-      producedTotal: $PropertyDef<'double', 'nullable', 'single'>;
+      spawnedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -319,7 +287,7 @@ export interface KoboAgent extends $ObjectTypeDefinition {
     };
     rid: 'ri.KoboAgent';
     status: 'ACTIVE';
-    titleProperty: 'name';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -329,7 +297,7 @@ export const KoboAgent = {
   type: 'object',
   apiName: 'KoboAgent',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'agentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KoboAgent',

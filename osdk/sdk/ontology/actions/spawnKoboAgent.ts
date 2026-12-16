@@ -11,41 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace spawnKoboAgent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    agentId: {
-      displayName: 'AgentId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    agentRkey: {
-      displayName: 'AgentRkey';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     agentState: {
       displayName: 'AgentState';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    agentUri: {
-      displayName: 'AgentUri';
+    budCount: {
+      displayName: 'BudCount';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
-    };
-    budScars: {
-      displayName: 'BudScars';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    childrenCount: {
-      displayName: 'ChildrenCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,17 +41,17 @@ export namespace spawnKoboAgent {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    fermentedTotal: {
-      displayName: 'FermentedTotal';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     generation: {
       displayName: 'Generation';
@@ -83,34 +65,34 @@ export namespace spawnKoboAgent {
       nullable: false;
       type: 'string';
     };
-    localOnlyStorageKey: {
-      displayName: 'LocalOnlyStorageKey';
+    isViable: {
+      displayName: 'IsViable';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    name: {
-      displayName: 'Name';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    parentId: {
-      displayName: 'ParentId';
+    spawnedAt: {
+      displayName: 'SpawnedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    producedTotal: {
-      displayName: 'ProducedTotal';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     validationDigest: {
@@ -121,46 +103,46 @@ export namespace spawnKoboAgent {
     };
   };
 
+  /**
+   * Creates a new yeast agent at generation 0 with active state and zero bud count.
+   */
   export interface Params {
-    readonly agentId: ActionParam.PrimitiveType<'string'>;
-
-    readonly agentRkey: ActionParam.PrimitiveType<'string'>;
-
     readonly agentState: ActionParam.PrimitiveType<'string'>;
 
-    readonly agentUri: ActionParam.PrimitiveType<'string'>;
+    readonly budCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly budScars: ActionParam.PrimitiveType<'integer'>;
-
-    readonly childrenCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly fermentedTotal: ActionParam.PrimitiveType<'double'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly generation: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly localOnlyStorageKey: ActionParam.PrimitiveType<'string'>;
+    readonly isViable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly name: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly parentId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly producedTotal: ActionParam.PrimitiveType<'double'>;
+    readonly spawnedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly updatedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Creates a new yeast agent at generation 0 with active state and zero bud count.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: spawnKoboAgent.Params,
       options?: OP,
@@ -174,30 +156,32 @@ export namespace spawnKoboAgent {
 }
 
 /**
+ * Creates a new yeast agent at generation 0 with active state and zero bud count.
  *
- * @param {ActionParam.PrimitiveType<"string">} agentId
- * @param {ActionParam.PrimitiveType<"string">} agentRkey
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} agentState
- * @param {ActionParam.PrimitiveType<"string">} agentUri
- * @param {ActionParam.PrimitiveType<"integer">} budScars
- * @param {ActionParam.PrimitiveType<"integer">} childrenCount
+ * @param {ActionParam.PrimitiveType<"integer">} budCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} fermentedTotal
  * @param {ActionParam.PrimitiveType<"integer">} generation
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} localOnlyStorageKey
- * @param {ActionParam.PrimitiveType<"string">} name
- * @param {ActionParam.PrimitiveType<"string">} parentId
- * @param {ActionParam.PrimitiveType<"double">} producedTotal
- * @param {ActionParam.PrimitiveType<"timestamp">} updatedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [isViable]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [spawnedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface spawnKoboAgent extends ActionDefinition<spawnKoboAgent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'spawnKoboAgent';
-    description: '';
+    description: 'Creates a new yeast agent at generation 0 with active state and zero bud count.';
     displayName: 'Spawn Kobo Agent';
     modifiedEntities: {
       KoboAgent: {

@@ -17,21 +17,20 @@ import type {
 
 export namespace FermentationBatch {
   export type PropertyKeys =
-    | 'agentId'
-    | 'agentTotalProducedAfter'
-    | 'amount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
+    | 'ethanolProduced'
     | 'executionMode'
     | 'fermentedAt'
-    | 'fermentId'
-    | 'fermentRkey'
-    | 'fermentUri'
     | 'governanceStatus'
-    | 'product'
-    | 'substrate'
-    | 'validationDigest'
-    | 'yieldRate';
+    | 'isComplete'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'substrateMass'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
     readonly fermentingAgent: $SingleLinkAccessor<KoboAgent>;
@@ -41,21 +40,9 @@ export namespace FermentationBatch {
     /**
      *   property status: active
      *
-     *   display name: 'AgentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly agentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AgentTotalProducedAfter'
-     */
-    readonly agentTotalProducedAfter: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Amount'
-     */
-    readonly amount: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,6 +58,18 @@ export namespace FermentationBatch {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EthanolProduced'
+     */
+    readonly ethanolProduced: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -83,51 +82,45 @@ export namespace FermentationBatch {
     /**
      *   property status: active
      *
-     *   display name: 'FermentId'
-     */
-    readonly fermentId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'FermentRkey'
-     */
-    readonly fermentRkey: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FermentUri'
-     */
-    readonly fermentUri: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Product'
+     *   display name: 'IsComplete'
      */
-    readonly product: $PropType['double'] | undefined;
+    readonly isComplete: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Substrate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly substrate: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubstrateMass'
+     */
+    readonly substrateMass: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'YieldRate'
-     */
-    readonly yieldRate: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -149,16 +142,16 @@ export interface FermentationBatch extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FermentationBatch';
-  primaryKeyApiName: 'fermentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FermentationBatch.ObjectSet;
     props: FermentationBatch.Props;
     linksType: FermentationBatch.Links;
     strictProps: FermentationBatch.StrictProps;
-    requiredProps: 'fermentId';
+    requiredProps: 'entityId';
     apiName: 'FermentationBatch';
-    description: 'Substrate fermentation batch (cloud.itonami.apps.kobo.fermentation) converting substrate into product at YIELD 0.51 by active or senescent agents (spores refused).';
+    description: 'A record of a fermentation event where substrate is converted to ethanol.';
     displayName: 'Fermentation Batch';
     icon: {
       type: 'blueprint';
@@ -167,36 +160,24 @@ export interface FermentationBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KoboGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KoboGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       fermentingAgent: $ObjectMetadata.Link<KoboAgent, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'fermentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AgentId'
+       *   display name: 'CanonicalTargetId'
        */
-      agentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AgentTotalProducedAfter'
-       */
-      agentTotalProducedAfter: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Amount'
-       */
-      amount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,6 +193,18 @@ export interface FermentationBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EthanolProduced'
+       */
+      ethanolProduced: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -224,55 +217,49 @@ export interface FermentationBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FermentId'
-       */
-      fermentId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FermentRkey'
-       */
-      fermentRkey: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FermentUri'
-       */
-      fermentUri: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Product'
+       *   display name: 'IsComplete'
        */
-      product: $PropertyDef<'double', 'nullable', 'single'>;
+      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Substrate'
+       *   display name: 'OntologyVerificationState'
        */
-      substrate: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubstrateMass'
+       */
+      substrateMass: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'YieldRate'
-       */
-      yieldRate: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.FermentationBatch';
     status: 'ACTIVE';
-    titleProperty: 'fermentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -282,7 +269,7 @@ export const FermentationBatch = {
   type: 'object',
   apiName: 'FermentationBatch',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'fermentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FermentationBatch',

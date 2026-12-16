@@ -17,36 +17,32 @@ import type {
 
 export namespace SporulationRecord {
   export type PropertyKeys =
-    | 'agentId'
-    | 'budScarsAtSporulation'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'previousState'
-    | 'reason'
-    | 'recordId'
-    | 'resultingState'
+    | 'isDormant'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceAgentId'
+    | 'sporeViability'
     | 'sporulatedAt'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sporulatedAgent: $SingleLinkAccessor<KoboAgent>;
+    readonly sourceAgent: $SingleLinkAccessor<KoboAgent>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AgentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly agentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BudScarsAtSporulation'
-     */
-    readonly budScarsAtSporulation: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +58,12 @@ export namespace SporulationRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,33 +76,45 @@ export namespace SporulationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PreviousState'
+     *   display name: 'IsDormant'
      */
-    readonly previousState: $PropType['string'] | undefined;
+    readonly isDormant: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Reason'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reason: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResultingState'
+     *   display name: 'SourceAgentId'
      */
-    readonly resultingState: $PropType['string'] | undefined;
+    readonly sourceAgentId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SporeViability'
+     */
+    readonly sporeViability: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SporulatedAt'
      */
     readonly sporulatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface SporulationRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SporulationRecord';
-  primaryKeyApiName: 'recordId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SporulationRecord.ObjectSet;
     props: SporulationRecord.Props;
     linksType: SporulationRecord.Links;
     strictProps: SporulationRecord.StrictProps;
-    requiredProps: 'recordId';
+    requiredProps: 'entityId';
     apiName: 'SporulationRecord';
-    description: 'Dormancy transition record (sporulate) transitioning an active KoboAgent into a dormant spore that refuses budding and fermentation.';
+    description: 'A record of an agent transitioning to dormant spore form.';
     displayName: 'Sporulation Record';
     icon: {
       type: 'blueprint';
@@ -146,30 +160,24 @@ export interface SporulationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KoboGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KoboGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sporulatedAgent: $ObjectMetadata.Link<KoboAgent, false>;
+      sourceAgent: $ObjectMetadata.Link<KoboAgent, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'recordId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AgentId'
+       *   display name: 'CanonicalTargetId'
        */
-      agentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BudScarsAtSporulation'
-       */
-      budScarsAtSporulation: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +193,12 @@ export interface SporulationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +211,33 @@ export interface SporulationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PreviousState'
+       *   display name: 'IsDormant'
        */
-      previousState: $PropertyDef<'string', 'nullable', 'single'>;
+      isDormant: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Reason'
+       *   display name: 'OntologyVerificationState'
        */
-      reason: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordId'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResultingState'
+       *   display name: 'SourceAgentId'
        */
-      resultingState: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceAgentId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SporeViability'
+       */
+      sporeViability: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,13 +247,19 @@ export interface SporulationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.SporulationRecord';
     status: 'ACTIVE';
-    titleProperty: 'recordId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const SporulationRecord = {
   type: 'object',
   apiName: 'SporulationRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'recordId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SporulationRecord',

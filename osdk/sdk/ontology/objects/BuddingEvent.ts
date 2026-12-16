@@ -18,21 +18,21 @@ import type {
 export namespace BuddingEvent {
   export type PropertyKeys =
     | 'buddedAt'
-    | 'childAgentId'
-    | 'childGeneration'
-    | 'childName'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'daughterAgentId'
+    | 'daughterGeneration'
     | 'egressPermitted'
-    | 'eventId'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'parentAgentId'
-    | 'parentBudScarsAfter'
-    | 'parentStateAfter'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly childAgent: $SingleLinkAccessor<KoboAgent>;
     readonly parentAgent: $SingleLinkAccessor<KoboAgent>;
   }
 
@@ -46,21 +46,9 @@ export namespace BuddingEvent {
     /**
      *   property status: active
      *
-     *   display name: 'ChildAgentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly childAgentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ChildGeneration'
-     */
-    readonly childGeneration: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ChildName'
-     */
-    readonly childName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,15 +58,27 @@ export namespace BuddingEvent {
     /**
      *   property status: active
      *
+     *   display name: 'DaughterAgentId'
+     */
+    readonly daughterAgentId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DaughterGeneration'
+     */
+    readonly daughterGeneration: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EventId'
+     *   display name: 'EntityId'
      */
-    readonly eventId: $PropType['string'];
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -94,21 +94,27 @@ export namespace BuddingEvent {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ParentAgentId'
      */
     readonly parentAgentId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParentBudScarsAfter'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly parentBudScarsAfter: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParentStateAfter'
+     *   display name: 'UpdatedAt'
      */
-    readonly parentStateAfter: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -136,16 +142,16 @@ export interface BuddingEvent extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'BuddingEvent';
-  primaryKeyApiName: 'eventId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: BuddingEvent.ObjectSet;
     props: BuddingEvent.Props;
     linksType: BuddingEvent.Links;
     strictProps: BuddingEvent.StrictProps;
-    requiredProps: 'eventId';
+    requiredProps: 'entityId';
     apiName: 'BuddingEvent';
-    description: 'Asexual budding reproduction record (budAgent) linking an active parent KoboAgent to a child one generation deeper and incrementing parent bud scars up to BUD_SCAR_LIMIT (20).';
+    description: 'A record of a parent agent producing a daughter agent through budding.';
     displayName: 'Budding Event';
     icon: {
       type: 'blueprint';
@@ -154,17 +160,16 @@ export interface BuddingEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KoboGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KoboGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      childAgent: $ObjectMetadata.Link<KoboAgent, false>;
       parentAgent: $ObjectMetadata.Link<KoboAgent, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'eventId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -176,21 +181,9 @@ export interface BuddingEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChildAgentId'
+       *   display name: 'CanonicalTargetId'
        */
-      childAgentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ChildGeneration'
-       */
-      childGeneration: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ChildName'
-       */
-      childName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +193,27 @@ export interface BuddingEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DaughterAgentId'
+       */
+      daughterAgentId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DaughterGeneration'
+       */
+      daughterGeneration: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EventId'
+       *   display name: 'EntityId'
        */
-      eventId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,21 +229,27 @@ export interface BuddingEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ParentAgentId'
        */
       parentAgentId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParentBudScarsAfter'
+       *   display name: 'RepositoryAnchorId'
        */
-      parentBudScarsAfter: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParentStateAfter'
+       *   display name: 'UpdatedAt'
        */
-      parentStateAfter: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -248,7 +259,7 @@ export interface BuddingEvent extends $ObjectTypeDefinition {
     };
     rid: 'ri.BuddingEvent';
     status: 'ACTIVE';
-    titleProperty: 'eventId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -258,7 +269,7 @@ export const BuddingEvent = {
   type: 'object',
   apiName: 'BuddingEvent',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'eventId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.BuddingEvent',

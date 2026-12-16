@@ -1,18 +1,13 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
-import {
-  AGENT_STATES,
-  EXECUTION_MODES,
-  EXECUTION_PLANES,
-  GATE_VERDICTS,
-  GOVERNANCE_STATUSES,
-  KOBO_CHARTER_GATES,
-} from "./constants.mts";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
@@ -28,471 +23,533 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-const requiredStr = () => ({ customParameterType: "string" as const, required: true });
-const requiredInt = () => ({ customParameterType: "integer" as const, required: true });
-const requiredDbl = () => ({ customParameterType: "double" as const, required: true });
-const requiredBool = () => ({ customParameterType: "boolean" as const, required: true });
-const requiredTs = () => ({ customParameterType: "timestamp" as const, required: true });
-const requiredChoice = (values: readonly string[]) => ({
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
   customParameterType: "string" as const,
   required: true,
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description:
-    "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description:
-    "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description:
-    "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance status.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-// 1 Interface: KoboGovernedArtifact
-export const koboGovernedArtifact = defineInterface({
-  apiName: "KoboGovernedArtifact",
-  displayName: "Kobo Governed Artifact",
-  description:
-    "Common interface for cloud-itonami/app-itonami-kobo (Kobo Yeast Agent Lifecycle) objects governed under charter gates KB1-KB7, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: koboGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-// 1/6: KoboAgent (cloud.itonami.apps.kobo.agent)
-export const koboAgent = defineObject({
+export const objKoboAgent = defineObject({
   apiName: "KoboAgent",
   displayName: "Kobo Agent",
   pluralDisplayName: "Kobo Agents",
-  description:
-    "Individual yeast-lifecycle agent (cloud.itonami.apps.kobo.agent) supporting spawn, replicative budding up to BUD_SCAR_LIMIT (20), sporulation dormancy, and substrate fermentation (0.51 yield).",
-  primaryKeyPropertyApiName: "agentId",
-  titlePropertyApiName: "name",
+  description: "A yeast agent that undergoes lifecycle transitions including spawn, bud, sporulation, and fermentation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    agentId: str(),
-    agentUri: str(),
-    agentRkey: str(),
-    name: str(),
+    entityId: str(),
     generation: int(),
-    parentId: str(),
+    budCount: int(),
     agentState: str(),
-    budScars: int(),
-    childrenCount: int(),
-    fermentedTotal: dbl(),
-    producedTotal: dbl(),
-    localOnlyStorageKey: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    spawnedAt: ts(),
+    isViable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-// 2/6: BuddingEvent (budAgent)
-export const buddingEvent = defineObject({
-  apiName: "BuddingEvent",
-  displayName: "Budding Event",
-  pluralDisplayName: "Budding Events",
-  description:
-    "Asexual budding reproduction record (budAgent) linking an active parent KoboAgent to a child one generation deeper and incrementing parent bud scars up to BUD_SCAR_LIMIT (20).",
-  primaryKeyPropertyApiName: "eventId",
-  titlePropertyApiName: "eventId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    eventId: str(),
-    parentAgentId: str(),
-    childAgentId: str(),
-    childName: str(),
-    childGeneration: int(),
-    parentBudScarsAfter: int(),
-    parentStateAfter: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    buddedAt: ts(),
-    createdAt: ts(),
-  },
-});
-
-// 3/6: FermentationBatch (cloud.itonami.apps.kobo.fermentation)
-export const fermentationBatch = defineObject({
+export const objFermentationBatch = defineObject({
   apiName: "FermentationBatch",
   displayName: "Fermentation Batch",
-  pluralDisplayName: "Fermentation Batches",
-  description:
-    "Substrate fermentation batch (cloud.itonami.apps.kobo.fermentation) converting substrate into product at YIELD 0.51 by active or senescent agents (spores refused).",
-  primaryKeyPropertyApiName: "fermentId",
-  titlePropertyApiName: "fermentId",
+  pluralDisplayName: "Fermentation Batchs",
+  description: "A record of a fermentation event where substrate is converted to ethanol.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    fermentId: str(),
-    fermentUri: str(),
-    fermentRkey: str(),
-    agentId: str(),
-    substrate: str(),
-    amount: dbl(),
-    yieldRate: dbl(),
-    product: dbl(),
-    agentTotalProducedAfter: dbl(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    entityId: str(),
+    substrateMass: dbl(),
+    ethanolProduced: dbl(),
     fermentedAt: ts(),
+    isComplete: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 4/6: SporulationRecord (sporulate)
-export const sporulationRecord = defineObject({
-  apiName: "SporulationRecord",
-  displayName: "Sporulation Record",
-  pluralDisplayName: "Sporulation Records",
-  description:
-    "Dormancy transition record (sporulate) transitioning an active KoboAgent into a dormant spore that refuses budding and fermentation.",
-  primaryKeyPropertyApiName: "recordId",
-  titlePropertyApiName: "recordId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    recordId: str(),
-    agentId: str(),
-    previousState: str(),
-    resultingState: str(),
-    budScarsAtSporulation: int(),
-    reason: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    sporulatedAt: ts(),
-    createdAt: ts(),
-  },
-});
-
-// 5/6: KoboCharterGate (KB1-KB7)
-export const koboCharterGate = defineObject({
+export const objKoboCharterGate = defineObject({
   apiName: "KoboCharterGate",
   displayName: "Kobo Charter Gate",
   pluralDisplayName: "Kobo Charter Gates",
-  description:
-    "Fail-closed Kobo charter gate (KB1-KB7) enforcing zero-.sh/.mjs hygiene, ADR-2608130100 Green-Cross zero-egress, ADR-0093 Credential Cards, port 8788 isolation, replicative aging & metabolic invariants, vendor pins & CSP UI integrity, and dual-host deterministic SDK parity.",
-  primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "gateCode",
+  description: "A governance gate that validates whether an agent action is permitted under the charter.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    gateId: str(),
-    gateCode: str(),
-    gateTitle: str(),
-    adrReference: str(),
-    invariantSummary: str(),
-    verdict: str(),
-    failureReason: str(),
-    executionPlane: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    entityId: str(),
+    gateVerdict: str(),
     evaluatedAt: ts(),
+    isBinding: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 6/6: KoboGateReceipt
-export const koboGateReceipt = defineObject({
+export const objSporulationRecord = defineObject({
+  apiName: "SporulationRecord",
+  displayName: "Sporulation Record",
+  pluralDisplayName: "Sporulation Records",
+  description: "A record of an agent transitioning to dormant spore form.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sourceAgentId: str(),
+    sporulatedAt: ts(),
+    sporeViability: dbl(),
+    isDormant: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objBuddingEvent = defineObject({
+  apiName: "BuddingEvent",
+  displayName: "Budding Event",
+  pluralDisplayName: "Budding Events",
+  description: "A record of a parent agent producing a daughter agent through budding.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    parentAgentId: str(),
+    daughterAgentId: str(),
+    buddedAt: ts(),
+    daughterGeneration: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKoboGateReceipt = defineObject({
   apiName: "KoboGateReceipt",
   displayName: "Kobo Gate Receipt",
   pluralDisplayName: "Kobo Gate Receipts",
-  description:
-    "Verifiable admission and execution receipt for a Kobo charter gate under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE.",
-  primaryKeyPropertyApiName: "receiptId",
-  titlePropertyApiName: "gateCode",
+  description: "An immutable receipt documenting the outcome of a charter gate evaluation for an action.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    receiptId: str(),
-    gateId: str(),
-    gateCode: str(),
-    targetId: str(),
-    actor: str(),
-    executionPlane: str(),
-    verdict: str(),
-    dryRunDigest: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    recordedAt: ts(),
+    entityId: str(),
+    actionName: str(),
+    receiptIssuedAt: ts(),
+    isExecuted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 5 LinkTypes (10 directed links)
-export const linkKoboAgentToBuddingEvent = defineLink({
-  apiName: "koboAgentToBuddingEvent",
+export const linkKoboAgentBuddedEvent = defineLink({
+  apiName: "koboAgentBuddedEvent",
   one: {
-    object: koboAgent,
+    object: objKoboAgent,
     metadata: {
       apiName: "buddingEvents",
-      displayName: "Budding Event",
-      pluralDisplayName: "Budding Events",
+      displayName: "buddingEvents",
+      pluralDisplayName: "buddingEvents",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: buddingEvent,
+    object: objBuddingEvent,
     metadata: {
       apiName: "parentAgent",
-      displayName: "Parent Kobo Agent",
-      pluralDisplayName: "Parent Kobo Agents",
+      displayName: "parentAgent",
+      pluralDisplayName: "parentAgent",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "parentAgentId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkKoboChildToBuddingEvent = defineLink({
-  apiName: "koboChildToBuddingEvent",
+export const linkKoboAgentFermentationBatch = defineLink({
+  apiName: "koboAgentFermentationBatch",
   one: {
-    object: koboAgent,
-    metadata: {
-      apiName: "birthBuddingEvents",
-      displayName: "Birth Budding Event",
-      pluralDisplayName: "Birth Budding Events",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: buddingEvent,
-    metadata: {
-      apiName: "childAgent",
-      displayName: "Child Kobo Agent",
-      pluralDisplayName: "Child Kobo Agents",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "childAgentId",
-});
-
-export const linkKoboAgentToFermentationBatch = defineLink({
-  apiName: "koboAgentToFermentationBatch",
-  one: {
-    object: koboAgent,
+    object: objKoboAgent,
     metadata: {
       apiName: "fermentationBatches",
-      displayName: "Fermentation Batch",
-      pluralDisplayName: "Fermentation Batches",
+      displayName: "fermentationBatches",
+      pluralDisplayName: "fermentationBatches",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: fermentationBatch,
+    object: objFermentationBatch,
     metadata: {
       apiName: "fermentingAgent",
-      displayName: "Fermenting Kobo Agent",
-      pluralDisplayName: "Fermenting Kobo Agents",
+      displayName: "fermentingAgent",
+      pluralDisplayName: "fermentingAgent",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "agentId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkKoboAgentToSporulationRecord = defineLink({
-  apiName: "koboAgentToSporulationRecord",
+export const linkKoboAgentSporulationRecord = defineLink({
+  apiName: "koboAgentSporulationRecord",
   one: {
-    object: koboAgent,
+    object: objKoboAgent,
     metadata: {
       apiName: "sporulationRecords",
-      displayName: "Sporulation Record",
-      pluralDisplayName: "Sporulation Records",
+      displayName: "sporulationRecords",
+      pluralDisplayName: "sporulationRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: sporulationRecord,
+    object: objSporulationRecord,
     metadata: {
-      apiName: "sporulatedAgent",
-      displayName: "Sporulated Kobo Agent",
-      pluralDisplayName: "Sporulated Kobo Agents",
+      apiName: "sourceAgent",
+      displayName: "sourceAgent",
+      pluralDisplayName: "sourceAgent",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "agentId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkKoboCharterGateToReceipt = defineLink({
-  apiName: "koboCharterGateToReceipt",
+export const linkKoboCharterGateGateReceipt = defineLink({
+  apiName: "koboCharterGateGateReceipt",
   one: {
-    object: koboCharterGate,
+    object: objKoboCharterGate,
     metadata: {
       apiName: "gateReceipts",
-      displayName: "Kobo Gate Receipt",
-      pluralDisplayName: "Kobo Gate Receipts",
+      displayName: "gateReceipts",
+      pluralDisplayName: "gateReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: koboGateReceipt,
+    object: objKoboGateReceipt,
     metadata: {
-      apiName: "charterGate",
-      displayName: "Kobo Charter Gate",
-      pluralDisplayName: "Kobo Charter Gates",
+      apiName: "governingGate",
+      displayName: "governingGate",
+      pluralDisplayName: "governingGate",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "gateId",
+  manyForeignKeyProperty: "entityId",
 });
 
-// 5 ActionTypes (all enforcing VALIDATE_ONLY -> VALIDATE_AND_EXECUTE with SHA-256 ticket binding)
+export const linkKoboGateReceiptKoboAgent = defineLink({
+  apiName: "koboGateReceiptKoboAgent",
+  one: {
+    object: objKoboGateReceipt,
+    metadata: {
+      apiName: "gatedAgents",
+      displayName: "gatedAgents",
+      pluralDisplayName: "gatedAgents",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKoboAgent,
+    metadata: {
+      apiName: "receipt",
+      displayName: "receipt",
+      pluralDisplayName: "receipt",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "koboYeastOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "koboYeastOntologyGovernedRecords",
+      displayName: "koboYeastOntologyGovernedRecords",
+      pluralDisplayName: "koboYeastOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKoboAgent,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "koboYeastOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "koboYeastOntologyDomainItems",
+      displayName: "koboYeastOntologyDomainItems",
+      pluralDisplayName: "koboYeastOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKoboAgent,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionSpawnKoboAgent = defineCreateObjectAction({
-  objectType: koboAgent,
+  objectType: objKoboAgent,
   apiName: "spawn-kobo-agent",
   displayName: "Spawn Kobo Agent",
+  description: "Creates a new yeast agent at generation 0 with active state and zero bud count.",
   status: "active",
   parameterConfiguration: {
-    agentId: requiredStr(),
-    agentUri: requiredStr(),
-    agentRkey: requiredStr(),
-    name: requiredStr(),
-    generation: requiredInt(),
-    parentId: requiredStr(),
-    agentState: requiredChoice(AGENT_STATES),
-    budScars: requiredInt(),
-    childrenCount: requiredInt(),
-    fermentedTotal: requiredDbl(),
-    producedTotal: requiredDbl(),
-    localOnlyStorageKey: requiredStr(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    createdAt: requiredTs(),
-    updatedAt: requiredTs(),
+    entityId: reqStr(),
+    generation: reqInt(),
+    budCount: reqInt(),
+    agentState: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionBudKoboAgent = defineCreateObjectAction({
-  objectType: buddingEvent,
+  objectType: objKoboAgent,
   apiName: "bud-kobo-agent",
   displayName: "Bud Kobo Agent",
+  description: "Produces a daughter agent from a viable parent; increments bud count and marks parent senescent at 20 scars.",
   status: "active",
   parameterConfiguration: {
-    eventId: requiredStr(),
-    parentAgentId: requiredStr(),
-    childAgentId: requiredStr(),
-    childName: requiredStr(),
-    childGeneration: requiredInt(),
-    parentBudScarsAfter: requiredInt(),
-    parentStateAfter: requiredChoice(AGENT_STATES),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    buddedAt: requiredTs(),
-    createdAt: requiredTs(),
+    entityId: reqStr(),
+    generation: reqInt(),
+    budCount: reqInt(),
+    agentState: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionSporulateKoboAgent = defineCreateObjectAction({
-  objectType: sporulationRecord,
+  objectType: objSporulationRecord,
   apiName: "sporulate-kobo-agent",
   displayName: "Sporulate Kobo Agent",
+  description: "Transitions an agent to dormant spore form and records the sporulation event.",
   status: "active",
   parameterConfiguration: {
-    recordId: requiredStr(),
-    agentId: requiredStr(),
-    previousState: requiredChoice(AGENT_STATES),
-    resultingState: requiredChoice(AGENT_STATES),
-    budScarsAtSporulation: requiredInt(),
-    reason: requiredStr(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    sporulatedAt: requiredTs(),
-    createdAt: requiredTs(),
+    entityId: reqStr(),
+    sourceAgentId: reqStr(),
+    sporulatedAt: reqTs(),
+    sporeViability: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const actionRecordFermentation = defineCreateObjectAction({
-  objectType: fermentationBatch,
-  apiName: "record-fermentation",
-  displayName: "Record Fermentation",
+export const actionFermentSubstrate = defineCreateObjectAction({
+  objectType: objFermentationBatch,
+  apiName: "ferment-substrate",
+  displayName: "Ferment Substrate",
+  description: "Records a fermentation event converting glucose substrate to ethanol at 0.51 mass ratio.",
   status: "active",
   parameterConfiguration: {
-    fermentId: requiredStr(),
-    fermentUri: requiredStr(),
-    fermentRkey: requiredStr(),
-    agentId: requiredStr(),
-    substrate: requiredStr(),
-    amount: requiredDbl(),
-    yieldRate: requiredDbl(),
-    product: requiredDbl(),
-    agentTotalProducedAfter: requiredDbl(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    fermentedAt: requiredTs(),
-    createdAt: requiredTs(),
+    entityId: reqStr(),
+    substrateMass: reqDbl(),
+    ethanolProduced: reqDbl(),
+    fermentedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionVerifyKoboCharterGate = defineCreateObjectAction({
-  objectType: koboCharterGate,
+  objectType: objKoboCharterGate,
   apiName: "verify-kobo-charter-gate",
   displayName: "Verify Kobo Charter Gate",
+  description: "Evaluates whether a proposed agent action is permitted under the charter and issues a verdict.",
   status: "active",
   parameterConfiguration: {
-    gateId: requiredStr(),
-    gateCode: requiredChoice(KOBO_CHARTER_GATES),
-    gateTitle: requiredStr(),
-    adrReference: requiredStr(),
-    invariantSummary: requiredStr(),
-    verdict: requiredChoice(GATE_VERDICTS),
-    failureReason: requiredStr(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    evaluatedAt: requiredTs(),
+    entityId: reqStr(),
+    gateVerdict: reqStr(),
+    evaluatedAt: reqTs(),
+    isBinding: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionIssueKoboGateReceipt = defineCreateObjectAction({
+  objectType: objKoboGateReceipt,
+  apiName: "issue-kobo-gate-receipt",
+  displayName: "Issue Kobo Gate Receipt",
+  description: "Issues an immutable receipt documenting the outcome of a charter gate evaluation.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    actionName: reqStr(),
+    receiptIssuedAt: reqTs(),
+    isExecuted: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });

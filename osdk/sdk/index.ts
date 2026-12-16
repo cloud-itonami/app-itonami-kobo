@@ -1,6 +1,7 @@
 export {
   budKoboAgent,
-  recordFermentation,
+  fermentSubstrate,
+  issueKoboGateReceipt,
   spawnKoboAgent,
   sporulateKoboAgent,
   verifyKoboCharterGate,
@@ -8,14 +9,16 @@ export {
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
-export { KoboGovernedArtifact } from './ontology/interfaces.js';
+export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   BuddingEvent,
   FermentationBatch,
+  RepositoryAnchor,
   KoboAgent,
   KoboCharterGate,
   KoboGateReceipt,
+  SekaiShushuDomain,
   SporulationRecord,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
