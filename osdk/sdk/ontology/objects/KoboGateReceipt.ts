@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KoboCharterGate } from './KoboCharterGate.js';
+import type { KoboAgent } from './KoboAgent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +18,44 @@ import type {
 
 export namespace KoboGateReceipt {
   export type PropertyKeys =
-    | 'actor'
-    | 'dryRunDigest'
+    | 'actionName'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'executionPlane'
-    | 'gateCode'
-    | 'gateId'
     | 'governanceStatus'
-    | 'receiptId'
-    | 'recordedAt'
-    | 'targetId'
-    | 'validationDigest'
-    | 'verdict';
+    | 'isExecuted'
+    | 'ontologyVerificationState'
+    | 'receiptIssuedAt'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly charterGate: $SingleLinkAccessor<KoboCharterGate>;
+    readonly gatedAgents: KoboAgent.ObjectSet;
+    readonly governingGate: $SingleLinkAccessor<KoboCharterGate>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Actor'
+     *   display name: 'ActionName'
      */
-    readonly actor: $PropType['string'] | undefined;
+    readonly actionName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunDigest'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly dryRunDigest: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -57,27 +65,15 @@ export namespace KoboGateReceipt {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExecutionPlane'
-     */
-    readonly executionPlane: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateCode'
-     */
-    readonly gateCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,33 +83,39 @@ export namespace KoboGateReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptId'
+     *   display name: 'IsExecuted'
      */
-    readonly receiptId: $PropType['string'];
+    readonly isExecuted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetId'
+     *   display name: 'ReceiptIssuedAt'
      */
-    readonly targetId: $PropType['string'] | undefined;
+    readonly receiptIssuedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verdict'
-     */
-    readonly verdict: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -135,16 +137,16 @@ export interface KoboGateReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KoboGateReceipt';
-  primaryKeyApiName: 'receiptId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KoboGateReceipt.ObjectSet;
     props: KoboGateReceipt.Props;
     linksType: KoboGateReceipt.Links;
     strictProps: KoboGateReceipt.StrictProps;
-    requiredProps: 'receiptId';
+    requiredProps: 'entityId';
     apiName: 'KoboGateReceipt';
-    description: 'Verifiable admission and execution receipt for a Kobo charter gate under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE.';
+    description: 'An immutable receipt documenting the outcome of a charter gate evaluation for an action.';
     displayName: 'Kobo Gate Receipt';
     icon: {
       type: 'blueprint';
@@ -153,30 +155,37 @@ export interface KoboGateReceipt extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KoboGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KoboGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      charterGate: $ObjectMetadata.Link<KoboCharterGate, false>;
+      gatedAgents: $ObjectMetadata.Link<KoboAgent, true>;
+      governingGate: $ObjectMetadata.Link<KoboCharterGate, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'receiptId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Actor'
+       *   display name: 'ActionName'
        */
-      actor: $PropertyDef<'string', 'nullable', 'single'>;
+      actionName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunDigest'
+       *   display name: 'CanonicalTargetId'
        */
-      dryRunDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,27 +195,15 @@ export interface KoboGateReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExecutionPlane'
-       */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateCode'
-       */
-      gateCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,37 +213,43 @@ export interface KoboGateReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptId'
+       *   display name: 'IsExecuted'
        */
-      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isExecuted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetId'
+       *   display name: 'ReceiptIssuedAt'
        */
-      targetId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptIssuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verdict'
-       */
-      verdict: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KoboGateReceipt';
     status: 'ACTIVE';
-    titleProperty: 'gateCode';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +259,7 @@ export const KoboGateReceipt = {
   type: 'object',
   apiName: 'KoboGateReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'receiptId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KoboGateReceipt',

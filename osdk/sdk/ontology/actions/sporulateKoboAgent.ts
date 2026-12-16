@@ -11,17 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace sporulateKoboAgent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    agentId: {
-      displayName: 'AgentId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
-    };
-    budScarsAtSporulation: {
-      displayName: 'BudScarsAtSporulation';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,6 +29,12 @@ export namespace sporulateKoboAgent {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,34 +47,46 @@ export namespace sporulateKoboAgent {
       nullable: false;
       type: 'string';
     };
-    previousState: {
-      displayName: 'PreviousState';
+    isDormant: {
+      displayName: 'IsDormant';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceAgentId: {
+      displayName: 'SourceAgentId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    reason: {
-      displayName: 'Reason';
+    sporeViability: {
+      displayName: 'SporeViability';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    recordId: {
-      displayName: 'RecordId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    resultingState: {
-      displayName: 'ResultingState';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      type: 'double';
     };
     sporulatedAt: {
       displayName: 'SporulatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     validationDigest: {
@@ -85,34 +97,44 @@ export namespace sporulateKoboAgent {
     };
   };
 
+  /**
+   * Transitions an agent to dormant spore form and records the sporulation event.
+   */
   export interface Params {
-    readonly agentId: ActionParam.PrimitiveType<'string'>;
-
-    readonly budScarsAtSporulation: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly previousState: ActionParam.PrimitiveType<'string'>;
+    readonly isDormant?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reason: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recordId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly resultingState: ActionParam.PrimitiveType<'string'>;
+    readonly sourceAgentId: ActionParam.PrimitiveType<'string'>;
+
+    readonly sporeViability: ActionParam.PrimitiveType<'double'>;
 
     readonly sporulatedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Transitions an agent to dormant spore form and records the sporulation event.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: sporulateKoboAgent.Params,
       options?: OP,
@@ -126,24 +148,31 @@ export namespace sporulateKoboAgent {
 }
 
 /**
+ * Transitions an agent to dormant spore form and records the sporulation event.
  *
- * @param {ActionParam.PrimitiveType<"string">} agentId
- * @param {ActionParam.PrimitiveType<"integer">} budScarsAtSporulation
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} previousState
- * @param {ActionParam.PrimitiveType<"string">} reason
- * @param {ActionParam.PrimitiveType<"string">} recordId
- * @param {ActionParam.PrimitiveType<"string">} resultingState
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDormant]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceAgentId
+ * @param {ActionParam.PrimitiveType<"double">} sporeViability
  * @param {ActionParam.PrimitiveType<"timestamp">} sporulatedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface sporulateKoboAgent extends ActionDefinition<sporulateKoboAgent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'sporulateKoboAgent';
-    description: '';
+    description: 'Transitions an agent to dormant spore form and records the sporulation event.';
     displayName: 'Sporulate Kobo Agent';
     modifiedEntities: {
       SporulationRecord: {

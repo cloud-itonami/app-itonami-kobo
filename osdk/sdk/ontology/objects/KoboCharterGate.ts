@@ -17,19 +17,19 @@ import type {
 
 export namespace KoboCharterGate {
   export type PropertyKeys =
-    | 'adrReference'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'evaluatedAt'
     | 'executionMode'
-    | 'executionPlane'
-    | 'failureReason'
-    | 'gateCode'
-    | 'gateId'
-    | 'gateTitle'
+    | 'gateVerdict'
     | 'governanceStatus'
-    | 'invariantSummary'
-    | 'validationDigest'
-    | 'verdict';
+    | 'isBinding'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
     readonly gateReceipts: KoboGateReceipt.ObjectSet;
@@ -39,15 +39,27 @@ export namespace KoboCharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'AdrReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adrReference: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -63,33 +75,9 @@ export namespace KoboCharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
+     *   display name: 'GateVerdict'
      */
-    readonly executionPlane: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FailureReason'
-     */
-    readonly failureReason: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateCode'
-     */
-    readonly gateCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateTitle'
-     */
-    readonly gateTitle: $PropType['string'] | undefined;
+    readonly gateVerdict: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,21 +87,33 @@ export namespace KoboCharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'InvariantSummary'
+     *   display name: 'IsBinding'
      */
-    readonly invariantSummary: $PropType['string'] | undefined;
+    readonly isBinding: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verdict'
-     */
-    readonly verdict: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -135,16 +135,16 @@ export interface KoboCharterGate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KoboCharterGate';
-  primaryKeyApiName: 'gateId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KoboCharterGate.ObjectSet;
     props: KoboCharterGate.Props;
     linksType: KoboCharterGate.Links;
     strictProps: KoboCharterGate.StrictProps;
-    requiredProps: 'gateId';
+    requiredProps: 'entityId';
     apiName: 'KoboCharterGate';
-    description: 'Fail-closed Kobo charter gate (KB1-KB7) enforcing zero-.sh/.mjs hygiene, ADR-2608130100 Green-Cross zero-egress, ADR-0093 Credential Cards, port 8788 isolation, replicative aging & metabolic invariants, vendor pins & CSP UI integrity, and dual-host deterministic SDK parity.';
+    description: 'A governance gate that validates whether an agent action is permitted under the charter.';
     displayName: 'Kobo Charter Gate';
     icon: {
       type: 'blueprint';
@@ -153,30 +153,42 @@ export interface KoboCharterGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      KoboGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      KoboGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       gateReceipts: $ObjectMetadata.Link<KoboGateReceipt, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdrReference'
+       *   display name: 'CanonicalTargetId'
        */
-      adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,33 +204,9 @@ export interface KoboCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
+       *   display name: 'GateVerdict'
        */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FailureReason'
-       */
-      failureReason: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateCode'
-       */
-      gateCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateTitle'
-       */
-      gateTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      gateVerdict: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,25 +216,37 @@ export interface KoboCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvariantSummary'
+       *   display name: 'IsBinding'
        */
-      invariantSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      isBinding: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verdict'
-       */
-      verdict: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KoboCharterGate';
     status: 'ACTIVE';
-    titleProperty: 'gateCode';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +256,7 @@ export const KoboCharterGate = {
   type: 'object',
   apiName: 'KoboCharterGate',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KoboCharterGate',

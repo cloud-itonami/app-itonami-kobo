@@ -1,0 +1,142 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kobo
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.koboyeastontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-kobo")
+  (:iri-base "https://itonami.cloud/ns/kobo-yeast-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :kobo-yeast-ontology/KoboAgent
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kobo-yeast-ontology/entityId)
+    (:required [:kobo-yeast-ontology/entityId :kobo-yeast-ontology/generation :kobo-yeast-ontology/budCount :kobo-yeast-ontology/agentState :kobo-yeast-ontology/spawnedAt :kobo-yeast-ontology/isViable])
+    (:invariant "An agent must be in active state to bud; senescent agents (budCount >= 20) cannot bud or ferment.")
+    (:meaning "governed-lifecycle"))
+
+  (class :kobo-yeast-ontology/FermentationBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kobo-yeast-ontology/entityId)
+    (:required [:kobo-yeast-ontology/entityId :kobo-yeast-ontology/substrateMass :kobo-yeast-ontology/ethanolProduced :kobo-yeast-ontology/fermentedAt :kobo-yeast-ontology/isComplete])
+    (:invariant "No action may execute without a binding charter gate verdict; VALIDATE_ONLY mode prohibits execution.")
+    (:meaning "governance-gate"))
+
+  (class :kobo-yeast-ontology/KoboCharterGate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kobo-yeast-ontology/entityId)
+    (:required [:kobo-yeast-ontology/entityId :kobo-yeast-ontology/gateVerdict :kobo-yeast-ontology/evaluatedAt :kobo-yeast-ontology/isBinding])
+    (:invariant "Ethanol production must equal substrateMass × 0.51; spores must not ferment.")
+    (:meaning "yield-constraint"))
+
+  (class :kobo-yeast-ontology/SporulationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kobo-yeast-ontology/entityId)
+    (:required [:kobo-yeast-ontology/entityId :kobo-yeast-ontology/sourceAgentId :kobo-yeast-ontology/sporulatedAt :kobo-yeast-ontology/sporeViability :kobo-yeast-ontology/isDormant])
+    (:invariant "Each budding event increments daughter generation by exactly 1 relative to parent.")
+    (:meaning "lineage-tracking"))
+
+  (class :kobo-yeast-ontology/BuddingEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kobo-yeast-ontology/entityId)
+    (:required [:kobo-yeast-ontology/entityId :kobo-yeast-ontology/parentAgentId :kobo-yeast-ontology/daughterAgentId :kobo-yeast-ontology/buddedAt :kobo-yeast-ontology/daughterGeneration])
+    (:invariant "All records are stored locally under key itonami.kobo.v1 with no external network operations.")
+    (:meaning "storage-boundary"))
+
+  (class :kobo-yeast-ontology/KoboGateReceipt
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kobo-yeast-ontology/entityId)
+    (:required [:kobo-yeast-ontology/entityId :kobo-yeast-ontology/actionName :kobo-yeast-ontology/receiptIssuedAt :kobo-yeast-ontology/isExecuted])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable receipt documenting the outcome of a charter gate evaluation for an action."))
+
+  (relation :kobo-yeast-ontology/koboAgentBuddedEvent
+    (:from :kobo-yeast-ontology/KoboAgent)
+    (:to :kobo-yeast-ontology/BuddingEvent)
+    (:foreign-key :kobo-yeast-ontology/entityId))
+
+  (relation :kobo-yeast-ontology/koboAgentFermentationBatch
+    (:from :kobo-yeast-ontology/KoboAgent)
+    (:to :kobo-yeast-ontology/FermentationBatch)
+    (:foreign-key :kobo-yeast-ontology/entityId))
+
+  (relation :kobo-yeast-ontology/koboAgentSporulationRecord
+    (:from :kobo-yeast-ontology/KoboAgent)
+    (:to :kobo-yeast-ontology/SporulationRecord)
+    (:foreign-key :kobo-yeast-ontology/entityId))
+
+  (relation :kobo-yeast-ontology/koboCharterGateGateReceipt
+    (:from :kobo-yeast-ontology/KoboCharterGate)
+    (:to :kobo-yeast-ontology/KoboGateReceipt)
+    (:foreign-key :kobo-yeast-ontology/entityId))
+
+  (relation :kobo-yeast-ontology/koboGateReceiptKoboAgent
+    (:from :kobo-yeast-ontology/KoboGateReceipt)
+    (:to :kobo-yeast-ontology/KoboAgent)
+    (:foreign-key :kobo-yeast-ontology/entityId))
+
+  (cross-relation :kobo-yeast-ontology/koboYeastOntologyToRepositoryAnchor
+    (:from :kobo-yeast-ontology/KoboAgent)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kobo-yeast-ontology/repositoryAnchorId))
+
+  (cross-relation :kobo-yeast-ontology/koboYeastOntologyToCanonicalParent
+    (:from :kobo-yeast-ontology/KoboAgent)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kobo-yeast-ontology/canonicalTargetId))
+
+  (action :kobo-yeast-ontology/spawn-kobo-agent
+    (:target :kobo-yeast-ontology/KoboAgent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new yeast agent at generation 0 with active state and zero bud count."))
+
+  (action :kobo-yeast-ontology/bud-kobo-agent
+    (:target :kobo-yeast-ontology/KoboAgent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces a daughter agent from a viable parent; increments bud count and marks parent senescent at 20 scars."))
+
+  (action :kobo-yeast-ontology/sporulate-kobo-agent
+    (:target :kobo-yeast-ontology/SporulationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions an agent to dormant spore form and records the sporulation event."))
+
+  (action :kobo-yeast-ontology/ferment-substrate
+    (:target :kobo-yeast-ontology/FermentationBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a fermentation event converting glucose substrate to ethanol at 0.51 mass ratio."))
+
+  (action :kobo-yeast-ontology/verify-kobo-charter-gate
+    (:target :kobo-yeast-ontology/KoboCharterGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates whether a proposed agent action is permitted under the charter and issues a verdict."))
+
+  (action :kobo-yeast-ontology/issue-kobo-gate-receipt
+    (:target :kobo-yeast-ontology/KoboGateReceipt)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues an immutable receipt documenting the outcome of a charter gate evaluation."))
+
+)

@@ -11,28 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace budKoboAgent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    buddedAt: {
-      displayName: 'BuddedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    childAgentId: {
-      displayName: 'ChildAgentId';
+    agentState: {
+      displayName: 'AgentState';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    childGeneration: {
-      displayName: 'ChildGeneration';
+    budCount: {
+      displayName: 'BudCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    childName: {
-      displayName: 'ChildName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,8 +41,8 @@ export namespace budKoboAgent {
       nullable: false;
       type: 'boolean';
     };
-    eventId: {
-      displayName: 'EventId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,29 +53,47 @@ export namespace budKoboAgent {
       nullable: false;
       type: 'string';
     };
+    generation: {
+      displayName: 'Generation';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    parentAgentId: {
-      displayName: 'ParentAgentId';
+    isViable: {
+      displayName: 'IsViable';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    parentBudScarsAfter: {
-      displayName: 'ParentBudScarsAfter';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    parentStateAfter: {
-      displayName: 'ParentStateAfter';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    spawnedAt: {
+      displayName: 'SpawnedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -91,36 +103,46 @@ export namespace budKoboAgent {
     };
   };
 
+  /**
+   * Produces a daughter agent from a viable parent; increments bud count and marks parent senescent at 20 scars.
+   */
   export interface Params {
-    readonly buddedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly agentState: ActionParam.PrimitiveType<'string'>;
 
-    readonly childAgentId: ActionParam.PrimitiveType<'string'>;
+    readonly budCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly childGeneration: ActionParam.PrimitiveType<'integer'>;
-
-    readonly childName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly eventId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly generation: ActionParam.PrimitiveType<'integer'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly parentAgentId: ActionParam.PrimitiveType<'string'>;
+    readonly isViable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly parentBudScarsAfter: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly parentStateAfter: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly spawnedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Produces a daughter agent from a viable parent; increments bud count and marks parent senescent at 20 scars.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: budKoboAgent.Params,
       options?: OP,
@@ -134,28 +156,35 @@ export namespace budKoboAgent {
 }
 
 /**
+ * Produces a daughter agent from a viable parent; increments bud count and marks parent senescent at 20 scars.
  *
- * @param {ActionParam.PrimitiveType<"timestamp">} buddedAt
- * @param {ActionParam.PrimitiveType<"string">} childAgentId
- * @param {ActionParam.PrimitiveType<"integer">} childGeneration
- * @param {ActionParam.PrimitiveType<"string">} childName
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} agentState
+ * @param {ActionParam.PrimitiveType<"integer">} budCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} eventId
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"integer">} generation
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} parentAgentId
- * @param {ActionParam.PrimitiveType<"integer">} parentBudScarsAfter
- * @param {ActionParam.PrimitiveType<"string">} parentStateAfter
+ * @param {ActionParam.PrimitiveType<"boolean">} [isViable]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [spawnedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface budKoboAgent extends ActionDefinition<budKoboAgent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'budKoboAgent';
-    description: '';
+    description: 'Produces a daughter agent from a viable parent; increments bud count and marks parent senescent at 20 scars.';
     displayName: 'Bud Kobo Agent';
     modifiedEntities: {
-      BuddingEvent: {
+      KoboAgent: {
         created: true;
         modified: false;
       };

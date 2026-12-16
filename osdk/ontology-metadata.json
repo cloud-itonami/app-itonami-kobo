@@ -2,400 +2,8 @@
   "actionTypes": {
     "bud-kobo-agent": {
       "apiName": "bud-kobo-agent",
-      "description": "",
+      "description": "Produces a daughter agent from a viable parent; increments bud count and marks parent senescent at 20 scars.",
       "displayName": "Bud Kobo Agent",
-      "operations": [
-        {
-          "objectTypeApiName": "BuddingEvent",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "buddedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "BuddedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "childAgentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ChildAgentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "childGeneration": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ChildGeneration",
-          "required": true,
-          "typeClasses": []
-        },
-        "childName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ChildName",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EventId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "parentAgentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ParentAgentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "parentBudScarsAfter": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ParentBudScarsAfter",
-          "required": true,
-          "typeClasses": []
-        },
-        "parentStateAfter": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ParentStateAfter",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "active",
-                    "value": "active"
-                  },
-                  {
-                    "displayName": "senescent",
-                    "value": "senescent"
-                  },
-                  {
-                    "displayName": "spore",
-                    "value": "spore"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.bud-kobo-agent",
-      "status": "ACTIVE"
-    },
-    "record-fermentation": {
-      "apiName": "record-fermentation",
-      "description": "",
-      "displayName": "Record Fermentation",
-      "operations": [
-        {
-          "objectTypeApiName": "FermentationBatch",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "agentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AgentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "agentTotalProducedAfter": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "AgentTotalProducedAfter",
-          "required": true,
-          "typeClasses": []
-        },
-        "amount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Amount",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "fermentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FermentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "fermentRkey": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FermentRkey",
-          "required": true,
-          "typeClasses": []
-        },
-        "fermentUri": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FermentUri",
-          "required": true,
-          "typeClasses": []
-        },
-        "fermentedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "FermentedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "product": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Product",
-          "required": true,
-          "typeClasses": []
-        },
-        "substrate": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Substrate",
-          "required": true,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "yieldRate": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "YieldRate",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.record-fermentation",
-      "status": "ACTIVE"
-    },
-    "spawn-kobo-agent": {
-      "apiName": "spawn-kobo-agent",
-      "description": "",
-      "displayName": "Spawn Kobo Agent",
       "operations": [
         {
           "objectTypeApiName": "KoboAgent",
@@ -403,24 +11,6 @@
         }
       ],
       "parameters": {
-        "agentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AgentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "agentRkey": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AgentRkey",
-          "required": true,
-          "typeClasses": []
-        },
         "agentState": {
           "dataType": {
             "type": "string"
@@ -428,55 +18,24 @@
           "description": "",
           "displayName": "AgentState",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "active",
-                    "value": "active"
-                  },
-                  {
-                    "displayName": "senescent",
-                    "value": "senescent"
-                  },
-                  {
-                    "displayName": "spore",
-                    "value": "spore"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
+          "typeClasses": []
         },
-        "agentUri": {
+        "budCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "BudCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AgentUri",
-          "required": true,
-          "typeClasses": []
-        },
-        "budScars": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "BudScars",
-          "required": true,
-          "typeClasses": []
-        },
-        "childrenCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ChildrenCount",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -494,6 +53,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -523,15 +91,6 @@
               }
             }
           }
-        },
-        "fermentedTotal": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FermentedTotal",
-          "required": true,
-          "typeClasses": []
         },
         "generation": {
           "dataType": {
@@ -577,40 +136,40 @@
             }
           }
         },
-        "localOnlyStorageKey": {
+        "isViable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsViable",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LocalOnlyStorageKey",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "name": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Name",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "parentId": {
+        "spawnedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "ParentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "producedTotal": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ProducedTotal",
-          "required": true,
+          "displayName": "SpawnedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -619,7 +178,7 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -632,36 +191,27 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.spawn-kobo-agent",
+      "rid": "ri.action.bud-kobo-agent",
       "status": "ACTIVE"
     },
-    "sporulate-kobo-agent": {
-      "apiName": "sporulate-kobo-agent",
-      "description": "",
-      "displayName": "Sporulate Kobo Agent",
+    "ferment-substrate": {
+      "apiName": "ferment-substrate",
+      "description": "Records a fermentation event converting glucose substrate to ethanol at 0.51 mass ratio.",
+      "displayName": "Ferment Substrate",
       "operations": [
         {
-          "objectTypeApiName": "SporulationRecord",
+          "objectTypeApiName": "FermentationBatch",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "agentId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AgentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "budScarsAtSporulation": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "BudScarsAtSporulation",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -679,6 +229,209 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ethanolProduced": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EthanolProduced",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "fermentedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FermentedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isComplete": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsComplete",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "substrateMass": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SubstrateMass",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.ferment-substrate",
+      "status": "ACTIVE"
+    },
+    "issue-kobo-gate-receipt": {
+      "apiName": "issue-kobo-gate-receipt",
+      "description": "Issues an immutable receipt documenting the outcome of a charter gate evaluation.",
+      "displayName": "Issue Kobo Gate Receipt",
+      "operations": [
+        {
+          "objectTypeApiName": "KoboGateReceipt",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "actionName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActionName",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -744,12 +497,135 @@
             }
           }
         },
-        "previousState": {
+        "isExecuted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsExecuted",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PreviousState",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "receiptIssuedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReceiptIssuedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.issue-kobo-gate-receipt",
+      "status": "ACTIVE"
+    },
+    "spawn-kobo-agent": {
+      "apiName": "spawn-kobo-agent",
+      "description": "Creates a new yeast agent at generation 0 with active state and zero bud count.",
+      "displayName": "Spawn Kobo Agent",
+      "operations": [
+        {
+          "objectTypeApiName": "KoboAgent",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "agentState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AgentState",
+          "required": true,
+          "typeClasses": []
+        },
+        "budCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "BudCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
           "required": true,
           "typeClasses": [],
           "validation": {
@@ -757,16 +633,12 @@
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "active",
-                    "value": "active"
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
                   },
                   {
-                    "displayName": "senescent",
-                    "value": "senescent"
-                  },
-                  {
-                    "displayName": "spore",
-                    "value": "spore"
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -775,30 +647,21 @@
             }
           }
         },
-        "reason": {
+        "generation": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "Reason",
+          "displayName": "Generation",
           "required": true,
           "typeClasses": []
         },
-        "recordId": {
+        "governanceStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecordId",
-          "required": true,
-          "typeClasses": []
-        },
-        "resultingState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ResultingState",
+          "displayName": "GovernanceStatus",
           "required": true,
           "typeClasses": [],
           "validation": {
@@ -806,16 +669,20 @@
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "active",
-                    "value": "active"
+                    "displayName": "admitted",
+                    "value": "admitted"
                   },
                   {
-                    "displayName": "senescent",
-                    "value": "senescent"
+                    "displayName": "passed",
+                    "value": "passed"
                   },
                   {
-                    "displayName": "spore",
-                    "value": "spore"
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
                   }
                 ],
                 "otherValuesAllowed": false,
@@ -823,6 +690,218 @@
               }
             }
           }
+        },
+        "isViable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsViable",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "spawnedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SpawnedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.spawn-kobo-agent",
+      "status": "ACTIVE"
+    },
+    "sporulate-kobo-agent": {
+      "apiName": "sporulate-kobo-agent",
+      "description": "Transitions an agent to dormant spore form and records the sporulation event.",
+      "displayName": "Sporulate Kobo Agent",
+      "operations": [
+        {
+          "objectTypeApiName": "SporulationRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isDormant": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsDormant",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceAgentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceAgentId",
+          "required": true,
+          "typeClasses": []
+        },
+        "sporeViability": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SporeViability",
+          "required": true,
+          "typeClasses": []
         },
         "sporulatedAt": {
           "dataType": {
@@ -831,6 +910,15 @@
           "description": "",
           "displayName": "SporulatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -848,7 +936,7 @@
     },
     "verify-kobo-charter-gate": {
       "apiName": "verify-kobo-charter-gate",
-      "description": "",
+      "description": "Evaluates whether a proposed agent action is permitted under the charter and issues a verdict.",
       "displayName": "Verify Kobo Charter Gate",
       "operations": [
         {
@@ -857,12 +945,21 @@
         }
       ],
       "parameters": {
-        "adrReference": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AdrReference",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -872,6 +969,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -911,104 +1017,12 @@
             }
           }
         },
-        "executionPlane": {
+        "gateVerdict": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExecutionPlane",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "awai-vm-linux",
-                    "value": "awai-vm-linux"
-                  },
-                  {
-                    "displayName": "21mbp-node24",
-                    "value": "21mbp-node24"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "failureReason": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FailureReason",
-          "required": true,
-          "typeClasses": []
-        },
-        "gateCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateCode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "KB1",
-                    "value": "KB1"
-                  },
-                  {
-                    "displayName": "KB2",
-                    "value": "KB2"
-                  },
-                  {
-                    "displayName": "KB3",
-                    "value": "KB3"
-                  },
-                  {
-                    "displayName": "KB4",
-                    "value": "KB4"
-                  },
-                  {
-                    "displayName": "KB5",
-                    "value": "KB5"
-                  },
-                  {
-                    "displayName": "KB6",
-                    "value": "KB6"
-                  },
-                  {
-                    "displayName": "KB7",
-                    "value": "KB7"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "gateId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateId",
-          "required": true,
-          "typeClasses": []
-        },
-        "gateTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateTitle",
+          "displayName": "GateVerdict",
           "required": true,
           "typeClasses": []
         },
@@ -1047,13 +1061,40 @@
             }
           }
         },
-        "invariantSummary": {
+        "isBinding": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsBinding",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InvariantSummary",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -1064,33 +1105,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verdict": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Verdict",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "rejected",
-                    "value": "rejected"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
         }
       },
       "rid": "ri.action.verify-kobo-charter-gate",
@@ -1099,117 +1113,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "KoboGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.KoboGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.KoboGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance status.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.KoboGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.KoboGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "KoboGovernedArtifact",
-      "description": "Common interface for cloud-itonami/app-itonami-kobo (Kobo Yeast Agent Lifecycle) objects governed under charter gates KB1-KB7, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-      "displayName": "Kobo Governed Artifact",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
+      "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.KoboGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.KoboGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance status.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.KoboGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.KoboGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.KoboGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BuddingEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KoboGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1220,18 +1226,9 @@
         {
           "apiName": "parentAgent",
           "cardinality": "ONE",
-          "displayName": "Parent Kobo Agent",
-          "foreignKeyPropertyApiName": "parentAgentId",
-          "linkTypeRid": "ri.KoboAgent.kobo-agent-to-budding-event.BuddingEvent",
-          "objectTypeApiName": "KoboAgent",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "childAgent",
-          "cardinality": "ONE",
-          "displayName": "Child Kobo Agent",
-          "foreignKeyPropertyApiName": "childAgentId",
-          "linkTypeRid": "ri.KoboAgent.kobo-child-to-budding-event.BuddingEvent",
+          "displayName": "parentAgent",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KoboAgent.kobo-agent-budded-event.BuddingEvent",
           "objectTypeApiName": "KoboAgent",
           "status": "ACTIVE"
         }
@@ -1240,7 +1237,7 @@
         "aliases": [],
         "apiName": "BuddingEvent",
         "datasources": [],
-        "description": "Asexual budding reproduction record (budAgent) linking an active parent KoboAgent to a child one generation deeper and incrementing parent bud scars up to BUD_SCAR_LIMIT (20).",
+        "description": "A record of a parent agent producing a daughter agent through budding.",
         "displayName": "Budding Event",
         "icon": {
           "color": "#2D72D2",
@@ -1248,7 +1245,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "eventId",
+        "primaryKey": "entityId",
         "properties": {
           "buddedAt": {
             "dataType": {
@@ -1262,36 +1259,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "childAgentId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChildAgentId",
-            "rid": "ri.BuddingEvent.childAgentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "childGeneration": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ChildGeneration",
-            "rid": "ri.BuddingEvent.childGeneration",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "childName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ChildName",
-            "rid": "ri.BuddingEvent.childName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BuddingEvent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1310,6 +1283,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "daughterAgentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DaughterAgentId",
+            "rid": "ri.BuddingEvent.daughterAgentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "daughterGeneration": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DaughterGeneration",
+            "rid": "ri.BuddingEvent.daughterGeneration",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1322,12 +1319,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eventId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EventId",
-            "rid": "ri.BuddingEvent.eventId",
+            "displayName": "EntityId",
+            "rid": "ri.BuddingEvent.entityId",
             "status": {
               "type": "active"
             },
@@ -1358,6 +1355,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BuddingEvent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "parentAgentId": {
             "dataType": {
               "type": "string"
@@ -1370,24 +1379,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parentBudScarsAfter": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ParentBudScarsAfter",
-            "rid": "ri.BuddingEvent.parentBudScarsAfter",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BuddingEvent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parentStateAfter": {
+          "updatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "ParentStateAfter",
-            "rid": "ri.BuddingEvent.parentStateAfter",
+            "displayName": "UpdatedAt",
+            "rid": "ri.BuddingEvent.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1409,14 +1418,14 @@
         },
         "rid": "ri.BuddingEvent",
         "status": "ACTIVE",
-        "titleProperty": "eventId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "FermentationBatch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KoboGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1427,9 +1436,9 @@
         {
           "apiName": "fermentingAgent",
           "cardinality": "ONE",
-          "displayName": "Fermenting Kobo Agent",
-          "foreignKeyPropertyApiName": "agentId",
-          "linkTypeRid": "ri.KoboAgent.kobo-agent-to-fermentation-batch.FermentationBatch",
+          "displayName": "fermentingAgent",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KoboAgent.kobo-agent-fermentation-batch.FermentationBatch",
           "objectTypeApiName": "KoboAgent",
           "status": "ACTIVE"
         }
@@ -1438,7 +1447,7 @@
         "aliases": [],
         "apiName": "FermentationBatch",
         "datasources": [],
-        "description": "Substrate fermentation batch (cloud.itonami.apps.kobo.fermentation) converting substrate into product at YIELD 0.51 by active or senescent agents (spores refused).",
+        "description": "A record of a fermentation event where substrate is converted to ethanol.",
         "displayName": "Fermentation Batch",
         "icon": {
           "color": "#2D72D2",
@@ -1446,38 +1455,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "fermentId",
+        "primaryKey": "entityId",
         "properties": {
-          "agentId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AgentId",
-            "rid": "ri.FermentationBatch.agentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "agentTotalProducedAfter": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "AgentTotalProducedAfter",
-            "rid": "ri.FermentationBatch.agentTotalProducedAfter",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "amount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Amount",
-            "rid": "ri.FermentationBatch.amount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FermentationBatch.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1508,48 +1493,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.FermentationBatch.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ethanolProduced": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EthanolProduced",
+            "rid": "ri.FermentationBatch.ethanolProduced",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.FermentationBatch.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fermentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FermentId",
-            "rid": "ri.FermentationBatch.fermentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fermentRkey": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FermentRkey",
-            "rid": "ri.FermentationBatch.fermentRkey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fermentUri": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FermentUri",
-            "rid": "ri.FermentationBatch.fermentUri",
             "status": {
               "type": "active"
             },
@@ -1580,24 +1553,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "product": {
+          "isComplete": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "Product",
-            "rid": "ri.FermentationBatch.product",
+            "displayName": "IsComplete",
+            "rid": "ri.FermentationBatch.isComplete",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "substrate": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Substrate",
-            "rid": "ri.FermentationBatch.substrate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FermentationBatch.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FermentationBatch.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "substrateMass": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SubstrateMass",
+            "rid": "ri.FermentationBatch.substrateMass",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.FermentationBatch.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1615,30 +1624,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "yieldRate": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "YieldRate",
-            "rid": "ri.FermentationBatch.yieldRate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.FermentationBatch",
         "status": "ACTIVE",
-        "titleProperty": "fermentId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "KoboAgent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KoboGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1649,33 +1646,52 @@
         {
           "apiName": "buddingEvents",
           "cardinality": "MANY",
-          "displayName": "Budding Event",
-          "linkTypeRid": "ri.KoboAgent.kobo-agent-to-budding-event.BuddingEvent",
-          "objectTypeApiName": "BuddingEvent",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "birthBuddingEvents",
-          "cardinality": "MANY",
-          "displayName": "Birth Budding Event",
-          "linkTypeRid": "ri.KoboAgent.kobo-child-to-budding-event.BuddingEvent",
+          "displayName": "buddingEvents",
+          "linkTypeRid": "ri.KoboAgent.kobo-agent-budded-event.BuddingEvent",
           "objectTypeApiName": "BuddingEvent",
           "status": "ACTIVE"
         },
         {
           "apiName": "fermentationBatches",
           "cardinality": "MANY",
-          "displayName": "Fermentation Batch",
-          "linkTypeRid": "ri.KoboAgent.kobo-agent-to-fermentation-batch.FermentationBatch",
+          "displayName": "fermentationBatches",
+          "linkTypeRid": "ri.KoboAgent.kobo-agent-fermentation-batch.FermentationBatch",
           "objectTypeApiName": "FermentationBatch",
           "status": "ACTIVE"
         },
         {
           "apiName": "sporulationRecords",
           "cardinality": "MANY",
-          "displayName": "Sporulation Record",
-          "linkTypeRid": "ri.KoboAgent.kobo-agent-to-sporulation-record.SporulationRecord",
+          "displayName": "sporulationRecords",
+          "linkTypeRid": "ri.KoboAgent.kobo-agent-sporulation-record.SporulationRecord",
           "objectTypeApiName": "SporulationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "receipt",
+          "cardinality": "ONE",
+          "displayName": "receipt",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KoboGateReceipt.kobo-gate-receipt-kobo-agent.KoboAgent",
+          "objectTypeApiName": "KoboGateReceipt",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kobo-yeast-ontology-to-repository-anchor.KoboAgent",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kobo-yeast-ontology-to-canonical-parent.KoboAgent",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1683,7 +1699,7 @@
         "aliases": [],
         "apiName": "KoboAgent",
         "datasources": [],
-        "description": "Individual yeast-lifecycle agent (cloud.itonami.apps.kobo.agent) supporting spawn, replicative budding up to BUD_SCAR_LIMIT (20), sporulation dormancy, and substrate fermentation (0.51 yield).",
+        "description": "A yeast agent that undergoes lifecycle transitions including spawn, bud, sporulation, and fermentation.",
         "displayName": "Kobo Agent",
         "icon": {
           "color": "#2D72D2",
@@ -1691,32 +1707,8 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "agentId",
+        "primaryKey": "entityId",
         "properties": {
-          "agentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AgentId",
-            "rid": "ri.KoboAgent.agentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "agentRkey": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AgentRkey",
-            "rid": "ri.KoboAgent.agentRkey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "agentState": {
             "dataType": {
               "type": "string"
@@ -1729,36 +1721,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "agentUri": {
+          "budCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "BudCount",
+            "rid": "ri.KoboAgent.budCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AgentUri",
-            "rid": "ri.KoboAgent.agentUri",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "budScars": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "BudScars",
-            "rid": "ri.KoboAgent.budScars",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "childrenCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ChildrenCount",
-            "rid": "ri.KoboAgent.childrenCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KoboAgent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1789,24 +1769,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.KoboAgent.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.KoboAgent.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fermentedTotal": {
+          "executionMode": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "FermentedTotal",
-            "rid": "ri.KoboAgent.fermentedTotal",
+            "displayName": "ExecutionMode",
+            "rid": "ri.KoboAgent.executionMode",
             "status": {
               "type": "active"
             },
@@ -1837,48 +1817,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "localOnlyStorageKey": {
+          "isViable": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "LocalOnlyStorageKey",
-            "rid": "ri.KoboAgent.localOnlyStorageKey",
+            "displayName": "IsViable",
+            "rid": "ri.KoboAgent.isViable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "name": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Name",
-            "rid": "ri.KoboAgent.name",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KoboAgent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parentId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ParentId",
-            "rid": "ri.KoboAgent.parentId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KoboAgent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "producedTotal": {
+          "spawnedAt": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "ProducedTotal",
-            "rid": "ri.KoboAgent.producedTotal",
+            "displayName": "SpawnedAt",
+            "rid": "ri.KoboAgent.spawnedAt",
             "status": {
               "type": "active"
             },
@@ -1912,14 +1892,14 @@
         },
         "rid": "ri.KoboAgent",
         "status": "ACTIVE",
-        "titleProperty": "name"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "KoboCharterGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KoboGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1930,8 +1910,8 @@
         {
           "apiName": "gateReceipts",
           "cardinality": "MANY",
-          "displayName": "Kobo Gate Receipt",
-          "linkTypeRid": "ri.KoboCharterGate.kobo-charter-gate-to-receipt.KoboGateReceipt",
+          "displayName": "gateReceipts",
+          "linkTypeRid": "ri.KoboCharterGate.kobo-charter-gate-gate-receipt.KoboGateReceipt",
           "objectTypeApiName": "KoboGateReceipt",
           "status": "ACTIVE"
         }
@@ -1940,7 +1920,7 @@
         "aliases": [],
         "apiName": "KoboCharterGate",
         "datasources": [],
-        "description": "Fail-closed Kobo charter gate (KB1-KB7) enforcing zero-.sh/.mjs hygiene, ADR-2608130100 Green-Cross zero-egress, ADR-0093 Credential Cards, port 8788 isolation, replicative aging & metabolic invariants, vendor pins & CSP UI integrity, and dual-host deterministic SDK parity.",
+        "description": "A governance gate that validates whether an agent action is permitted under the charter.",
         "displayName": "Kobo Charter Gate",
         "icon": {
           "color": "#2D72D2",
@@ -1948,14 +1928,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "gateId",
+        "primaryKey": "entityId",
         "properties": {
-          "adrReference": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdrReference",
-            "rid": "ri.KoboCharterGate.adrReference",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KoboCharterGate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.KoboCharterGate.createdAt",
             "status": {
               "type": "active"
             },
@@ -1968,6 +1960,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.KoboCharterGate.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.KoboCharterGate.entityId",
             "status": {
               "type": "active"
             },
@@ -1998,60 +2002,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionPlane": {
+          "gateVerdict": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionPlane",
-            "rid": "ri.KoboCharterGate.executionPlane",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "failureReason": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FailureReason",
-            "rid": "ri.KoboCharterGate.failureReason",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateCode",
-            "rid": "ri.KoboCharterGate.gateCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateId",
-            "rid": "ri.KoboCharterGate.gateId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateTitle": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateTitle",
-            "rid": "ri.KoboCharterGate.gateTitle",
+            "displayName": "GateVerdict",
+            "rid": "ri.KoboCharterGate.gateVerdict",
             "status": {
               "type": "active"
             },
@@ -2070,12 +2026,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "invariantSummary": {
+          "isBinding": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsBinding",
+            "rid": "ri.KoboCharterGate.isBinding",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InvariantSummary",
-            "rid": "ri.KoboCharterGate.invariantSummary",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KoboCharterGate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KoboCharterGate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.KoboCharterGate.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2093,30 +2085,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verdict": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Verdict",
-            "rid": "ri.KoboCharterGate.verdict",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KoboCharterGate",
         "status": "ACTIVE",
-        "titleProperty": "gateCode"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "KoboGateReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KoboGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2125,12 +2105,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "charterGate",
+          "apiName": "governingGate",
           "cardinality": "ONE",
-          "displayName": "Kobo Charter Gate",
-          "foreignKeyPropertyApiName": "gateId",
-          "linkTypeRid": "ri.KoboCharterGate.kobo-charter-gate-to-receipt.KoboGateReceipt",
+          "displayName": "governingGate",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KoboCharterGate.kobo-charter-gate-gate-receipt.KoboGateReceipt",
           "objectTypeApiName": "KoboCharterGate",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "gatedAgents",
+          "cardinality": "MANY",
+          "displayName": "gatedAgents",
+          "linkTypeRid": "ri.KoboGateReceipt.kobo-gate-receipt-kobo-agent.KoboAgent",
+          "objectTypeApiName": "KoboAgent",
           "status": "ACTIVE"
         }
       ],
@@ -2138,7 +2126,7 @@
         "aliases": [],
         "apiName": "KoboGateReceipt",
         "datasources": [],
-        "description": "Verifiable admission and execution receipt for a Kobo charter gate under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE.",
+        "description": "An immutable receipt documenting the outcome of a charter gate evaluation for an action.",
         "displayName": "Kobo Gate Receipt",
         "icon": {
           "color": "#2D72D2",
@@ -2146,26 +2134,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "receiptId",
+        "primaryKey": "entityId",
         "properties": {
-          "actor": {
+          "actionName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Actor",
-            "rid": "ri.KoboGateReceipt.actor",
+            "displayName": "ActionName",
+            "rid": "ri.KoboGateReceipt.actionName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dryRunDigest": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DryRunDigest",
-            "rid": "ri.KoboGateReceipt.dryRunDigest",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KoboGateReceipt.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.KoboGateReceipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -2184,48 +2184,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.KoboGateReceipt.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.KoboGateReceipt.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionPlane": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionPlane",
-            "rid": "ri.KoboGateReceipt.executionPlane",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateCode",
-            "rid": "ri.KoboGateReceipt.gateCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateId",
-            "rid": "ri.KoboGateReceipt.gateId",
             "status": {
               "type": "active"
             },
@@ -2244,36 +2220,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "receiptId": {
+          "isExecuted": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ReceiptId",
-            "rid": "ri.KoboGateReceipt.receiptId",
+            "displayName": "IsExecuted",
+            "rid": "ri.KoboGateReceipt.isExecuted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KoboGateReceipt.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "receiptIssuedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RecordedAt",
-            "rid": "ri.KoboGateReceipt.recordedAt",
+            "displayName": "ReceiptIssuedAt",
+            "rid": "ri.KoboGateReceipt.receiptIssuedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetId",
-            "rid": "ri.KoboGateReceipt.targetId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KoboGateReceipt.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.KoboGateReceipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2291,30 +2291,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verdict": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Verdict",
-            "rid": "ri.KoboGateReceipt.verdict",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.KoboGateReceipt",
         "status": "ACTIVE",
-        "titleProperty": "gateCode"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SporulationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "KoboGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2323,11 +2311,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sporulatedAgent",
+          "apiName": "sourceAgent",
           "cardinality": "ONE",
-          "displayName": "Sporulated Kobo Agent",
-          "foreignKeyPropertyApiName": "agentId",
-          "linkTypeRid": "ri.KoboAgent.kobo-agent-to-sporulation-record.SporulationRecord",
+          "displayName": "sourceAgent",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KoboAgent.kobo-agent-sporulation-record.SporulationRecord",
           "objectTypeApiName": "KoboAgent",
           "status": "ACTIVE"
         }
@@ -2336,7 +2324,7 @@
         "aliases": [],
         "apiName": "SporulationRecord",
         "datasources": [],
-        "description": "Dormancy transition record (sporulate) transitioning an active KoboAgent into a dormant spore that refuses budding and fermentation.",
+        "description": "A record of an agent transitioning to dormant spore form.",
         "displayName": "Sporulation Record",
         "icon": {
           "color": "#2D72D2",
@@ -2344,26 +2332,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "recordId",
+        "primaryKey": "entityId",
         "properties": {
-          "agentId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AgentId",
-            "rid": "ri.SporulationRecord.agentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "budScarsAtSporulation": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "BudScarsAtSporulation",
-            "rid": "ri.SporulationRecord.budScarsAtSporulation",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SporulationRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2394,6 +2370,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SporulationRecord.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2418,48 +2406,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "previousState": {
+          "isDormant": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "PreviousState",
-            "rid": "ri.SporulationRecord.previousState",
+            "displayName": "IsDormant",
+            "rid": "ri.SporulationRecord.isDormant",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reason": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Reason",
-            "rid": "ri.SporulationRecord.reason",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SporulationRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecordId",
-            "rid": "ri.SporulationRecord.recordId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SporulationRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resultingState": {
+          "sourceAgentId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResultingState",
-            "rid": "ri.SporulationRecord.resultingState",
+            "displayName": "SourceAgentId",
+            "rid": "ri.SporulationRecord.sourceAgentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sporeViability": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SporeViability",
+            "rid": "ri.SporulationRecord.sporeViability",
             "status": {
               "type": "active"
             },
@@ -2472,6 +2472,18 @@
             },
             "displayName": "SporulatedAt",
             "rid": "ri.SporulationRecord.sporulatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.SporulationRecord.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2493,57 +2505,179 @@
         },
         "rid": "ri.SporulationRecord",
         "status": "ACTIVE",
-        "titleProperty": "recordId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "koboYeastOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "koboYeastOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kobo-yeast-ontology-to-repository-anchor.KoboAgent",
+          "objectTypeApiName": "KoboAgent",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "koboYeastOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "koboYeastOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kobo-yeast-ontology-to-canonical-parent.KoboAgent",
+          "objectTypeApiName": "KoboAgent",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
-    "apiName": "cloudItonamiKobo",
-    "description": "Palantir Foundry OSDK ontology for cloud-itonami/app-itonami-kobo (Kobo Yeast Agent Lifecycle): KoboAgent -> BuddingEvent, FermentationBatch, SporulationRecord, KB1-KB7 charter gates, and gate receipts under ADR-2608130100 and ADR-0093.",
-    "displayName": "Kobo Yeast Agent Lifecycle Ontology",
-    "rid": "ri.ontology.main.ontology.cloud-itonami-kobo-v1"
+    "apiName": "cloudItonamiAppItonamiKobo",
+    "description": "Models the lifecycle of yeast agents (spawn, bud, sporulate, ferment) with charter-gated governance and local-only storage.",
+    "displayName": "Kobo Yeast Agent Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kobo-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero network egress).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance status.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
